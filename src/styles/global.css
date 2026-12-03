@@ -1,0 +1,78 @@
+
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #F7F1E8;
+  --color-beige: #E8DCCB;
+  --color-indian-red: #7A1F2B;
+  --color-rich-black: #171514;
+  --color-pure-white: #FFFFFF;
+
+  --font-heading: "Crimson Pro", serif;
+  --font-body: "Lato", sans-serif;
+  --font-telugu: "Noto Sans Telugu", sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  font-family: var(--font-body);
+  color: var(--color-rich-black);
+  background: var(--color-ivory);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 12px 40px rgba(23, 21, 20, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.glass-dark {
+  background: rgba(23, 21, 20, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.font-telugu {
+  font-family: var(--font-telugu);
+}
+
+::selection {
+  color: var(--color-pure-white);
+  background: var(--color-indian-red);
+}

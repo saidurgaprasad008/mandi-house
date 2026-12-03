@@ -1,0 +1,600 @@
+
+---
+const categories = [
+  { label: "Mandi", id: "mandi-menu" },
+  { label: "Starters", id: "starters-menu" },
+  { label: "Desserts", id: "desserts-menu" },
+];
+
+const menuGroups = [
+  {
+    id: "mandi-menu",
+    name: "Mandi",
+    subtitle: "The heart of the table",
+    items: [
+      {
+        name: "Classic Chicken Mandi",
+        description: "Slow-cooked chicken served over fragrant mandi rice.",
+        price: "₹399",
+        tag: "HOUSE FAVOURITE",
+      },
+      {
+        name: "Royal Mutton Mandi",
+        description: "Tender mutton with aromatic rice and traditional spices.",
+        price: "₹549",
+        tag: "SIGNATURE",
+      },
+      {
+        name: "Chicken Juicy Mandi",
+        description: "Succulent chicken with fragrant rice and rich mandi flavours.",
+        price: "₹449",
+        tag: "CHEF SPECIAL",
+      },
+      {
+        name: "Family Special Mandi",
+        description: "A generous sharing platter imagined for family gatherings.",
+        price: "₹899",
+        tag: "MADE TO SHARE",
+      },
+    ],
+  },
+  {
+    id: "starters-menu",
+    name: "Starters",
+    subtitle: "A little something to begin",
+    items: [
+      {
+        name: "Crispy Chicken Bites",
+        description: "Golden, seasoned chicken bites with a crisp finish.",
+        price: "₹229",
+        tag: "TO SHARE",
+      },
+      {
+        name: "Chicken 65",
+        description: "Spiced, crispy chicken with curry leaves and herbs.",
+        price: "₹249",
+        tag: "POPULAR",
+      },
+      {
+        name: "Tandoori Chicken Tikka",
+        description: "Marinated chicken pieces with smoky tandoori flavours.",
+        price: "₹279",
+        tag: "FROM THE GRILL",
+      },
+      {
+        name: "Golden Paneer Tikka",
+        description: "Grilled paneer with aromatic spices and a gentle char.",
+        price: "₹229",
+        tag: "VEGETARIAN",
+      },
+    ],
+  },
+  {
+    id: "desserts-menu",
+    name: "Desserts",
+    subtitle: "A sweet ending",
+    items: [
+      {
+        name: "Classic Kunafa",
+        description: "A warm dessert inspired by Middle Eastern tradition.",
+        price: "₹199",
+        tag: "SWEET FAVOURITE",
+      },
+      {
+        name: "Shahi Tukda",
+        description: "A rich bread dessert with creamy saffron-infused milk.",
+        price: "₹179",
+        tag: "TRADITIONAL",
+      },
+      {
+        name: "Caramel Custard",
+        description: "Silky baked custard finished with golden caramel.",
+        price: "₹149",
+        tag: "CLASSIC",
+      },
+      {
+        name: "Gulab Jamun",
+        description: "Soft milk dumplings served in fragrant sugar syrup.",
+        price: "₹129",
+        tag: "INDIAN FAVOURITE",
+      },
+    ],
+  },
+];
+---
+
+<section class="menu-section" id="menu" aria-labelledby="menu-title">
+  <div class="menu-inner">
+    <div class="menu-heading">
+      <span class="eyebrow">A TASTE OF MANDI HOUSE</span>
+
+      <h2 id="menu-title">
+        Made to Be{' '}
+<span>Shared.</span>
+      </h2>
+
+      <p>
+        From fragrant mandi rice to something sweet at the end,
+        discover flavours imagined for the joy of gathering.
+      </p>
+    </div>
+
+    <nav class="menu-categories glass-panel" aria-label="Menu categories">
+  {categories.map((category, index) => (
+    <button
+      type="button"
+      class:list={["category-link", { "category-active": index === 0 }]}
+      data-category={category.id}
+      aria-pressed={index === 0 ? "true" : "false"}
+    >
+      {category.label}
+    </button>
+  ))}
+</nav>
+
+    <div class="menu-feature glass-dark">
+      <div class="feature-copy">
+        <span class="feature-label">THE MANDI HOUSE EXPERIENCE</span>
+        <h3>One table.<br />Many memories.</h3>
+        <p>
+          Generous portions, rich aromas and the simple pleasure
+          of sharing a meal together.
+        </p>
+      </div>
+      <span class="feature-mark" aria-hidden="true">MH</span>
+    </div>
+
+    <div class="menu-groups">
+      {menuGroups.map((group) => (
+        <div
+  class="menu-group"
+  id={group.id}
+  data-menu-group={group.id}
+  hidden={group.id !== "mandi-menu"}
+>
+          <div class="group-heading">
+            <div>
+              <span class="group-kicker">DISCOVER</span>
+              <h3>{group.name}</h3>
+              <p>{group.subtitle}</p>
+            </div>
+            <span class="group-line" aria-hidden="true"></span>
+          </div>
+
+          <div class="menu-items">
+            {group.items.map((item) => (
+              <article class="menu-item">
+                <div class="item-main">
+                  <span class="item-tag">{item.tag}</span>
+                  <h4>{item.name}</h4>
+                  <p>{item.description}</p>
+                </div>
+                <span class="item-price">{item.price}</span>
+              </article>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="menu-bottom">
+      <p>
+        Demo menu: dish names, descriptions and prices are illustrative
+        and do not represent a real restaurant offering.
+      </p>
+      <a href="/menu/" class="menu-cta">
+        Explore Full Menu <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<script>
+  const categoryButtons = document.querySelectorAll<HTMLButtonElement>(
+    "[data-category]"
+  );
+
+  const menuGroups = document.querySelectorAll<HTMLElement>(
+    "[data-menu-group]"
+  );
+
+  categoryButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const selectedCategory = button.dataset.category;
+
+      categoryButtons.forEach((item) => {
+        const isActive = item === button;
+        item.classList.toggle("category-active", isActive);
+        item.setAttribute("aria-pressed", String(isActive));
+      });
+
+      menuGroups.forEach((group) => {
+        group.hidden = group.dataset.menuGroup !== selectedCategory;
+      });
+    });
+  });
+</script>
+
+<style>
+  .menu-section {
+    padding: 120px 5%;
+    background: var(--color-rich-black);
+    color: var(--color-pure-white);
+  }
+
+  .menu-inner {
+    width: min(100%, 1320px);
+    margin: 0 auto;
+  }
+
+  .eyebrow,
+  .group-kicker {
+    color: #d9a5a9;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+  }
+
+  .menu-heading {
+    max-width: 680px;
+    margin-bottom: 48px;
+  }
+
+  .menu-heading h2 {
+    margin: 22px 0;
+    font-size: clamp(46px, 6vw, 76px);
+    font-weight: 500;
+    line-height: 1.05;
+  }
+
+  .menu-heading h2 span {
+    color: #d9a5a9;
+  }
+
+  .menu-heading > p {
+    max-width: 530px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  /* Balanced liquid glass category navigation */
+
+  .menu-categories {
+    position: sticky;
+    top: 95px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: fit-content;
+    max-width: 100%;
+    margin-bottom: 38px;
+    padding: 10px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    background:
+      linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.2),
+        rgba(255, 255, 255, 0.045)
+      );
+    box-shadow:
+      0 12px 35px rgba(0, 0, 0, 0.22),
+      inset 0 1px 1px rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+  }
+
+  .category-label {
+    padding: 0 12px;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+  }
+
+  .category-link {
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 17px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 12px;
+    text-decoration: none;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+
+  .category-link:hover,
+  .category-active {
+    border-color: rgba(255, 255, 255, 0.17);
+    background: rgba(255, 255, 255, 0.16);
+    color: white;
+  }
+
+  .active-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #d9a5a9;
+  }
+
+  /* Feature panel */
+
+  .menu-feature {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 270px;
+    margin-bottom: 90px;
+    padding: 55px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    background:
+      radial-gradient(
+        circle at 85% 15%,
+        rgba(122, 31, 43, 0.5),
+        transparent 38%
+      ),
+      linear-gradient(
+        120deg,
+        rgba(255, 255, 255, 0.12),
+        rgba(255, 255, 255, 0.025)
+      );
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.22),
+      inset 0 1px 1px rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .feature-copy {
+    position: relative;
+    z-index: 1;
+    max-width: 550px;
+  }
+
+  .feature-label {
+    color: #d9a5a9;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.17em;
+  }
+
+  .feature-copy h3 {
+    margin: 20px 0 14px;
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 500;
+    line-height: 1.08;
+  }
+
+  .feature-copy p {
+    max-width: 440px;
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .feature-mark {
+    color: rgba(255, 255, 255, 0.07);
+    font-family: var(--font-heading);
+    font-size: clamp(100px, 18vw, 220px);
+    line-height: 1;
+    user-select: none;
+  }
+
+  /* Menu groups */
+
+  .menu-groups {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 42px;
+  }
+
+  .menu-group {
+    scroll-margin-top: 180px;
+  }
+
+  .group-heading {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 25px;
+  }
+
+  .group-heading h3 {
+    margin: 10px 0 4px;
+    font-size: 32px;
+    font-weight: 500;
+  }
+
+  .group-heading p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 12px;
+  }
+
+  .group-line {
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .menu-items {
+    display: grid;
+    gap: 14px;
+  }
+
+  .menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    min-height: 145px;
+    padding: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.045);
+    transition: border-color 0.25s ease, background 0.25s ease;
+  }
+
+  .menu-item:hover {
+    border-color: rgba(217, 165, 169, 0.45);
+    background: rgba(255, 255, 255, 0.075);
+  }
+
+  .item-main {
+    min-width: 0;
+  }
+
+  .item-tag {
+    color: #d9a5a9;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+  }
+
+  .menu-item h4 {
+    margin: 13px 0 8px;
+    font-size: 20px;
+    font-weight: 500;
+  }
+
+  .menu-item p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.58);
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .item-price {
+    flex-shrink: 0;
+    color: #e7c9c9;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .menu-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    margin-top: 65px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .menu-bottom > p {
+    max-width: 520px;
+    color: rgba(255, 255, 255, 0.48);
+    font-size: 11px;
+    line-height: 1.7;
+  }
+
+  .menu-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    padding: 15px 22px;
+    border-radius: 4px;
+    background: var(--color-indian-red);
+    color: white;
+    font-size: 12px;
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+
+  .menu-cta:hover {
+    background: #922b39;
+  }
+
+  @media (max-width: 900px) {
+    .menu-groups {
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+    }
+
+    .menu-group:last-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .menu-section {
+      padding: 85px 6%;
+    }
+
+    .menu-heading {
+      margin-bottom: 32px;
+    }
+
+    .menu-categories {
+      top: 85px;
+      width: 100%;
+      justify-content: space-between;
+      gap: 3px;
+      padding: 7px;
+    }
+
+    .category-label {
+      display: none;
+    }
+
+    .category-link {
+      justify-content: center;
+      flex: 1;
+      padding: 12px 9px;
+      font-size: 11px;
+    }
+
+    .menu-feature {
+      min-height: 240px;
+      margin-bottom: 65px;
+      padding: 30px;
+    }
+
+    .feature-mark {
+      position: absolute;
+      right: 15px;
+      bottom: 5px;
+      font-size: 110px;
+    }
+
+    .menu-groups {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+
+    .menu-group:last-child {
+      grid-column: auto;
+    }
+
+    .menu-bottom {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 18px;
+      margin-top: 48px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .category-link,
+    .menu-item,
+    .menu-cta {
+      transition: none;
+    }
+  }
+.menu-group[hidden] {
+  display: none !important;
+}
+
+</style>

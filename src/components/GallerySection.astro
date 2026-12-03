@@ -1,0 +1,335 @@
+
+---
+const galleryItems = [
+  {
+    image: '/images/gallery/mandi-platter.jpg',
+    alt: 'A generous Arabian-inspired mandi platter',
+    title: 'The Mandi Experience',
+    category: 'SIGNATURE DISHES',
+    className: 'gallery-large',
+  },
+  {
+    image: '/images/gallery/slow-cooked-chicken.jpg',
+    alt: 'Golden slow-cooked roasted chicken',
+    title: 'Slow-Cooked to Perfection',
+    category: 'FROM THE KITCHEN',
+    className: 'gallery-small',
+  },
+  {
+    image: '/images/gallery/shared-dining.jpg',
+    alt: 'A shared dining table prepared for a gathering',
+    title: 'Gather Around',
+    category: 'THE JOY OF SHARING',
+    className: 'gallery-small',
+  },
+  {
+    image: '/images/gallery/arabian-dessert.jpg',
+    alt: 'A traditional Middle Eastern-inspired dessert',
+    title: 'A Sweet Ending',
+    category: 'DESSERTS',
+    className: 'gallery-wide',
+  },
+];
+---
+
+<section class="gallery-section" id="gallery" aria-labelledby="gallery-title">
+  <div class="gallery-inner">
+    <div class="gallery-heading">
+      <div>
+        <span class="eyebrow">A GLIMPSE OF THE EXPERIENCE</span>
+        <h2 id="gallery-title">
+          Moments Worth
+          <span>Savouring.</span>
+        </h2>
+      </div>
+
+      <p>
+        Every dish has a story. Every gathering creates a memory.
+        Take a glimpse into the world imagined by Mandi House.
+      </p>
+    </div>
+
+    <div class="gallery-grid">
+      {galleryItems.map((item) => (
+        <article class:list={['gallery-item', item.className]}>
+          <img
+            src={item.image}
+            alt={item.alt}
+            loading="lazy"
+            decoding="async"
+          />
+
+          <div class="image-shade"></div>
+
+          <div class="gallery-caption glass-panel">
+            <span>{item.category}</span>
+            <h3>{item.title}</h3>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="gallery-footer">
+      <p>
+        An imagined dining experience created for this portfolio demonstration.
+      </p>
+      <span class="gallery-signature">MANDI HOUSE · A TABLE FULL OF STORIES</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .gallery-section {
+    padding: 120px 5%;
+    background: var(--color-ivory);
+    color: var(--color-rich-black);
+  }
+
+  .gallery-inner {
+    width: min(100%, 1320px);
+    margin: 0 auto;
+  }
+
+  .gallery-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 50px;
+    margin-bottom: 55px;
+  }
+
+  .eyebrow {
+    color: var(--color-indian-red);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+  }
+
+  .gallery-heading h2 {
+    margin: 22px 0 0;
+    font-size: clamp(46px, 6vw, 76px);
+    font-weight: 500;
+    line-height: 1.05;
+  }
+
+  .gallery-heading h2 span {
+    display: block;
+    color: var(--color-indian-red);
+  }
+
+  .gallery-heading > p {
+    max-width: 390px;
+    margin-bottom: 8px;
+    color: rgba(23, 21, 20, 0.68);
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.85fr 0.85fr;
+    grid-template-rows: 260px 260px;
+    gap: 18px;
+  }
+
+  .gallery-item {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--color-beige);
+    isolation: isolate;
+  }
+
+  .gallery-large {
+    grid-column: 1;
+    grid-row: 1 / 3;
+  }
+
+  .gallery-small:nth-child(2) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .gallery-small:nth-child(3) {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .gallery-wide {
+    grid-column: 2 / 4;
+    grid-row: 2;
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .gallery-item:hover img {
+    transform: scale(1.055);
+  }
+
+  .image-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      to top,
+      rgba(23, 21, 20, 0.68),
+      transparent 60%
+    );
+    pointer-events: none;
+  }
+.gallery-caption {
+  position: absolute;
+  z-index: 2;
+  right: auto;
+  left: 16px;
+  bottom: 16px;
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  padding: 10px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 9px;
+  background: rgba(247, 241, 232, 0.24);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+.gallery-caption span {
+  color: var(--color-indian-red);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+.gallery-caption h3 {
+  margin: 4px 0 0;
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+
+gallery-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(23, 21, 20, 0.15);
+  }
+
+  .gallery-footer p,
+  .gallery-signature {
+    color: rgba(23, 21, 20, 0.58);
+    font-size: 10px;
+    line-height: 1.7;
+  }
+
+  .gallery-signature {
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-align: right;
+  }
+
+  @media (max-width: 850px) {
+.gallery-caption {
+  left: 12px;
+  right: auto;
+  bottom: 12px;
+  max-width: calc(100% - 24px);
+  padding: 9px 12px;
+}
+
+.gallery-caption h3 {
+  font-size: 15px;
+}
+gallery-heading {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .gallery-heading > p {
+      max-width: 550px;
+    }
+
+    .gallery-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 300px 210px 210px;
+    }
+
+    .gallery-large {
+      grid-column: 1 / 3;
+      grid-row: 1;
+    }
+
+    .gallery-small:nth-child(2) {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    .gallery-small:nth-child(3) {
+      grid-column: 2;
+      grid-row: 2;
+    }
+
+    .gallery-wide {
+      grid-column: 1 / 3;
+      grid-row: 3;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .gallery-section {
+      padding: 80px 6%;
+    }
+
+    .gallery-grid {
+      grid-template-columns: 1fr;
+      grid-template-rows: 300px 220px 220px 240px;
+      gap: 14px;
+    }
+
+    .gallery-large,
+    .gallery-small:nth-child(2),
+    .gallery-small:nth-child(3),
+    .gallery-wide {
+      grid-column: 1;
+      grid-row: auto;
+    }
+
+    .gallery-caption {
+      right: 12px;
+      bottom: 12px;
+      left: 12px;
+      padding: 14px 16px;
+    }
+
+    .gallery-caption h3 {
+      font-size: 20px;
+    }
+
+    .gallery-footer {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .gallery-signature {
+      text-align: left;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gallery-item img {
+      transition: none;
+    }
+  }
+</style>
