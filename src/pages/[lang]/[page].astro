@@ -1,0 +1,41 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { copy, galleryImages, pageKeys, type Lang, type PageKey } from '../../data/site';
+export function getStaticPaths() {
+  return ['en', 'te'].flatMap((lang) => pageKeys.map((page) => ({ params: { lang, page } })));
+}
+const lang = Astro.params.lang as Lang;
+const page = Astro.params.page as PageKey;
+const c = copy[lang];
+const pageCopy = c.pages[page];
+---
+<SiteLayout lang={lang} page={page} title={`${pageCopy[0]} | Mandi House`} description={pageCopy[2]}>
+  <section class="page-hero">
+    <div class="page-hero-inner"><span class="eyebrow">MANDI HOUSE / {page.toUpperCase().replace('-', ' ')}</span><h1>{pageCopy[0]}</h1><p class="page-lede">{pageCopy[1]}</p><p>{pageCopy[2]}</p></div>
+    <span class="page-mark" aria-hidden="true">MH</span>
+  </section>
+
+  {page === 'menu' && <section class="content-section menu-page section-wrap">
+    <div class="menu-intro"><span class="eyebrow">{lang === 'en' ? 'A SHARED TABLE' : 'కలిసి భోజనం'}</span><h2>{lang === 'en' ? 'A little something for everyone.' : 'ప్రతి ఒక్కరికీ ఏదో ఒక రుచి.'}</h2><p>{lang === 'en' ? 'Dietary labels are illustrative. Please verify ingredients and allergens with a real provider; this concept is not an operating restaurant.' : 'ఆహార గుర్తులు నమూనా మాత్రమే. నిజమైన రెస్టారెంట్ అందుబాటులో లేదు; అలర్జీ వివరాలు వాస్తవంగా నిర్ధారించండి.'}</p></div>
+    <div class="filter-bar glass-panel" role="group" aria-label={lang === 'en' ? 'Filter menu categories' : 'మెనూ వర్గాలను వడపోసే ఎంపికలు'}>
+      {c.menuCategories.map((label, i) => <button type="button" class:list={['filter-button', i === 0 && 'selected']} data-filter={i} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>)}
+    </div>
+    <div class="menu-list">{c.dishes.map((dish, i) => <article class="menu-row" data-menu-item data-category-index={c.menuCategories.indexOf(dish[5])}>
+      <div class="menu-row-number">{String(i+1).padStart(2,'0')}</div><div class="menu-row-copy"><span class="diet-label">{dish[3]}</span><h3>{dish[0]}</h3><p>{dish[1]}</p><span class="portion">{dish[4]}</span></div><div class="menu-row-price"><strong>{dish[2]}</strong><span>{lang === 'en' ? 'Illustrative price' : 'నమూనా ధర'}</span></div>
+    </article>)}</div>
+    <p class="demo-inline">{lang === 'en' ? 'All menu names, descriptions, dietary indicators and prices are fictional examples. Availability is not live.' : 'మెనూ పేర్లు, వివరణలు, ఆహార గుర్తులు, ధరలు కల్పిత నమూనాలు. లభ్యత ప్రత్యక్ష సమాచారం కాదు.'}</p>
+  </section>}
+
+  {page === 'gallery' && <section class="content-section section-wrap"><div class="gallery-intro"><h2>{lang === 'en' ? 'The details make the gathering.' : 'చిన్న వివరాలే కలయికను ప్రత్యేకం చేస్తాయి.'}</h2><p>{lang === 'en' ? 'Select an image to view it larger.' : 'పెద్దగా చూడటానికి చిత్రాన్ని ఎంచుకోండి.'}</p></div><div class="gallery-page-grid">{galleryImages.map((src, i) => <button class:list={['gallery-tile', `gallery-tile-${i+1}`]} type="button" data-gallery-open={i}><img src={src} alt={c.galleryCaptions[i]} loading="lazy" /><span>{c.galleryCaptions[i]}</span></button>)}</div><dialog class="lightbox" aria-label={lang === 'en' ? 'Gallery image viewer' : 'గ్యాలరీ చిత్రం'}><button class="lightbox-close" type="button" aria-label={lang === 'en' ? 'Close image' : 'చిత్రాన్ని మూసివేయండి'}>×</button><img src="" alt="" /><p></p></dialog></section>}
+
+  {page === 'about' && <section class="content-section section-wrap"><div class="about-lead"><span class="eyebrow">THE MANDI HOUSE IDEA</span><h2>{lang === 'en' ? 'A tradition of sharing, reimagined.' : 'పంచుకునే సంప్రదాయానికి కొత్త రూపం.'}</h2><p>{pageCopy[2]}</p></div><div class="about-grid">{c.aboutSections.map((item, i) => <article><span>0{i+1}</span><h3>{item[0]}</h3><p>{item[1]}</p></article>)}</div><aside class="portfolio-note"><span class="eyebrow">PORTFOLIO PROJECT</span><h3>{lang === 'en' ? 'Designed as a demonstration.' : 'ప్రదర్శన కోసం రూపొందించబడింది.'}</h3><p>{lang === 'en' ? 'This project demonstrates static-first web architecture, bilingual routes, responsive interface design, accessible interactions and transparent content practices. The restaurant and its operational details are fictional.' : 'ఈ ప్రాజెక్ట్ స్టాటిక్ వెబ్ ఆర్కిటెక్చర్, ద్విభాషా మార్గాలు, రెస్పాన్సివ్ డిజైన్, అందుబాటు పరస్పర చర్యలను చూపిస్తుంది. రెస్టారెంట్, దాని వివరాలు కల్పితం.'}</p></aside></section>}
+
+  {page === 'contact' && <section class="content-section section-wrap"><div class="contact-lead"><h2>{lang === 'en' ? 'No invented address. No pretend phone number.' : 'కల్పిత చిరునామా లేదు. నకిలీ ఫోన్ నంబర్ లేదు.'}</h2><p>{lang === 'en' ? 'Because Mandi House is a portfolio concept, it has no physical venue or public contact channel. The cards below show how this information would be organised in a real restaurant website.' : 'మండీ హౌస్ పోర్ట్‌ఫోలియో భావన మాత్రమే. దీనికి భౌతిక ప్రదేశం లేదా ప్రజా సంప్రదింపు మార్గం లేదు. నిజమైన వెబ్‌సైట్‌లో వివరాలు ఎలా అమర్చాలో ఈ కార్డులు చూపిస్తాయి.'}</p></div><div class="contact-card-grid">{c.contactCards.map((item,i)=><article class="contact-info-card"><span>0{i+1}</span><h3>{item[0]}</h3><p>{item[1]}</p></article>)}</div><div class="contact-map-placeholder"><span class="map-lines" aria-hidden="true"></span><div><span class="eyebrow">LOCATION CONCEPT</span><h3>{lang === 'en' ? 'A place imagined around the table.' : 'ఒకే బల్ల చుట్టూ ఊహించిన ప్రదేశం.'}</h3><p>{lang === 'en' ? 'No map pin is shown because there is no real venue.' : 'నిజమైన ప్రదేశం లేనందున మ్యాప్ గుర్తు చూపించలేదు.'}</p></div></div><a class="button button-primary" href={`/${lang}/enquiry/`}>{c.enquiry} ↗</a></section>}
+
+  {page === 'enquiry' && <section class="content-section section-wrap enquiry-layout"><div class="enquiry-aside"><span class="eyebrow">A TABLE FOR YOUR PEOPLE</span><h2>{lang === 'en' ? 'Good things happen around a table.' : 'ఒకే బల్ల చుట్టూ మంచి సందర్భాలు.'}</h2><p>{c.form.notice}</p><div class="enquiry-aside-mark">MH</div></div><form class="enquiry-form" id="enquiry-form" novalidate data-required={c.form.required} data-success={c.form.success}>
+    <div class="form-grid"><label>{c.form.name}<input name="name" autocomplete="name" required minlength="2" maxlength="80" /></label><label>{c.form.email}<input type="email" name="email" autocomplete="email" required maxlength="120" /></label><label>{c.form.date}<input type="date" name="date" required /></label><label>{c.form.time}<select name="time" required><option value="">{lang === 'en' ? 'Select a time' : 'సమయం ఎంచుకోండి'}</option><option>12:00</option><option>13:00</option><option>18:00</option><option>19:00</option><option>20:00</option><option>21:00</option></select></label><label>{c.form.guests}<select name="guests" required><option value="">{lang === 'en' ? 'Select guests' : 'అతిథులను ఎంచుకోండి'}</option>{Array.from({length: 12},(_,i)=><option value={i+1}>{i+1}</option>)}<option value="13+">13+</option></select></label><label class="form-full">{c.form.notes}<textarea name="notes" rows="4" maxlength="500"></textarea></label></div>
+    <div class="form-actions"><button class="button button-primary" type="submit">{c.form.submit} ↗</button><button class="button button-outline" type="reset">{c.form.reset}</button></div><p class="form-feedback" role="status" aria-live="polite"></p><p class="form-disclaimer">{c.form.notice}</p>
+  </form></section>}
+
+  {page === 'privacy-policy' && <section class="content-section section-wrap privacy-layout"><aside class="privacy-aside"><span class="eyebrow">YOUR PRIVACY</span><h2>{lang === 'en' ? 'Simple by design.' : 'సరళంగా రూపొందించబడింది.'}</h2><p>{lang === 'en' ? 'Last updated: December 2026' : 'చివరిగా నవీకరించిన తేదీ: డిసెంబర్ 2026'}</p></aside><div class="privacy-content">{c.privacySections.map((item,i)=><article><span>0{i+1}</span><h3>{item[0]}</h3><p>{item[1]}</p></article>)}<p class="privacy-caveat">{lang === 'en' ? 'This policy describes the current demo implementation. Hosting-provider practices and externally loaded font requests are outside this project’s direct control.' : 'ఈ విధానం ప్రస్తుత నమూనా అమలును వివరిస్తుంది. హోస్టింగ్ ప్రొవైడర్ విధానాలు, బాహ్య ఫాంట్ అభ్యర్థనలు ఈ ప్రాజెక్ట్ ప్రత్యక్ష నియంత్రణలో ఉండవు.'}</p></div></section>}
+</SiteLayout>

@@ -1,0 +1,171 @@
+---
+import '../styles/global.css';
+import { copy, nav, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  page?: string;
+}
+const { lang, title, description, page = '' } = Astro.props;
+const c = copy[lang];
+const pathFor = (key: string) => `/${lang}/${key ? `${key}/` : ''}`;
+const otherLang: Lang = lang === 'en' ? 'te' : 'en';
+const otherPath = `/${otherLang}/${page ? `${page}/` : ''}`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://mandi-house.vrlss.in').toString();
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#F7F1E8" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mandi House" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL('/images/mandi-house-hero.webp', Astro.site ?? 'https://mandi-house.vrlss.in')} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={new URL(`/en/${page ? `${page}/` : ''}`, Astro.site ?? 'https://mandi-house.vrlss.in')} />
+    <link rel="alternate" hreflang="te" href={new URL(`/te/${page ? `${page}/` : ''}`, Astro.site ?? 'https://mandi-house.vrlss.in')} />
+    <link rel="alternate" hreflang="x-default" href={new URL(`/en/${page ? `${page}/` : ''}`, Astro.site ?? 'https://mandi-house.vrlss.in')} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600;700&family=Lato:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <title>{title}</title>
+  </head>
+  <body class:list={[lang === 'te' && 'telugu-page']}>
+    <a class="skip-link" href="#main-content">{lang === 'en' ? 'Skip to content' : 'విషయానికి వెళ్లండి'}</a>
+    <div class="demo-bar"><span>{c.demo}</span>{lang === 'te' && <span class="draft-note">{c.draft}</span>}</div>
+    <header class="site-header">
+      <a class="brand" href={pathFor('')} aria-label={`Mandi House — ${c.brandLine}`}>
+        <span class="brand-name">MANDI HOUSE</span><span class="brand-caption">{c.brandLine}</span>
+      </a>
+      <nav class="desktop-nav" aria-label={lang === 'en' ? 'Main navigation' : 'ప్రధాన నావిగేషన్'}>
+        {nav[lang].map(([label, key]) => <a href={pathFor(key)} class:list={[page === key && 'active', !page && !key && 'active']} aria-current={page === key ? 'page' : undefined}>{label}</a>)}
+      </nav>
+      <div class="header-actions">
+        <a class="language-switch" href={otherPath} lang={otherLang}>{otherLang === 'en' ? 'EN' : 'తె'}</a>
+        <a class="header-cta" href={pathFor('enquiry')}>{c.enquiry}<span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-label={lang === 'en' ? 'Open navigation' : 'నావిగేషన్ తెరవండి'} aria-expanded="false" aria-controls="mobile-navigation"><span></span><span></span></button>
+      </div>
+    </header>
+    <div class="drawer-backdrop" hidden></div>
+    <nav class="mobile-drawer" id="mobile-navigation" role="dialog" aria-modal="true" aria-label={lang === 'en' ? 'Mobile navigation' : 'మొబైల్ నావిగేషన్'} hidden>
+      <div class="drawer-top"><span class="brand-name">MANDI HOUSE</span><button class="drawer-close" type="button" aria-label={lang === 'en' ? 'Close navigation' : 'నావిగేషన్ మూసివేయండి'}>×</button></div>
+      {nav[lang].map(([label, key]) => <a href={pathFor(key)}>{label}</a>)}
+      <a class="drawer-cta" href={pathFor('enquiry')}>{c.enquiry} ↗</a>
+      <a href={otherPath} lang={otherLang}>{otherLang === 'en' ? 'English' : 'తెలుగు'}</a>
+    </nav>
+    <main id="main-content"><slot /></main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div><a class="brand footer-brand" href={pathFor('')}><span class="brand-name">MANDI HOUSE</span><span class="brand-caption">{c.brandLine}</span></a><p class="footer-tagline">{lang === 'en' ? 'More than a meal. A table full of stories.' : 'భోజనం కంటే ఎక్కువ. కథలతో నిండిన బల్ల.'}</p></div>
+        <nav class="footer-links" aria-label={lang === 'en' ? 'Footer navigation' : 'ఫుటర్ నావిగేషన్'}>
+          {nav[lang].map(([label, key]) => <a href={pathFor(key)}>{label}</a>)}
+          <a href={pathFor('privacy-policy')}>{lang === 'en' ? 'Privacy' : 'గోప్యత'}</a>
+        </nav>
+      </div>
+      <div class="footer-bottom"><p>© {new Date().getFullYear()} Mandi House</p><p>{c.footerNote}</p></div>
+    </footer>
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+      const drawer = document.querySelector<HTMLElement>('.mobile-drawer');
+      const backdrop = document.querySelector<HTMLElement>('.drawer-backdrop');
+      const close = document.querySelector<HTMLButtonElement>('.drawer-close');
+      const setDrawer = (open: boolean) => {
+        if (!toggle || !drawer || !backdrop) return;
+        toggle.setAttribute('aria-expanded', String(open));
+        drawer.hidden = !open;
+        backdrop.hidden = !open;
+        document.body.classList.toggle('drawer-open', open);
+document.querySelectorAll<HTMLElement>('body > :not(.mobile-drawer):not(.drawer-backdrop)').forEach((element) => { element.inert = open; });
+        if (open) close?.focus(); else toggle.focus();
+      };
+      toggle?.addEventListener('click', () => setDrawer(toggle.getAttribute('aria-expanded') !== 'true'));
+      close?.addEventListener('click', () => setDrawer(false));
+      backdrop?.addEventListener('click', () => setDrawer(false));
+      drawer?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setDrawer(false)));
+      document.addEventListener('keydown', (event: KeyboardEvent) => {
+  if (toggle?.getAttribute('aria-expanded') !== 'true' || !drawer) return;
+
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    setDrawer(false);
+    return;
+  }
+
+  if (event.key !== 'Tab') return;
+
+  const focusable = Array.from(
+    drawer.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )
+  ).filter((element) => !element.hasAttribute('hidden') && element.getAttribute('aria-hidden') !== 'true');
+
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+
+  if (!first || !last) {
+    event.preventDefault();
+    close?.focus();
+    return;
+  }
+
+  if (!drawer.contains(document.activeElement)) {
+    event.preventDefault();
+    first.focus();
+  } else if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+});
+
+      const filters = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+      const menuRows = [...document.querySelectorAll<HTMLElement>('[data-menu-item]')];
+      filters.forEach((button) => button.addEventListener('click', () => {
+        const selected = button.dataset.filter;
+        filters.forEach((filter) => { const active = filter === button; filter.classList.toggle('selected', active); filter.setAttribute('aria-pressed', String(active)); });
+        menuRows.forEach((row) => { row.hidden = selected !== '0' && row.dataset.categoryIndex !== selected; });
+      }));
+
+      const dialog = document.querySelector<HTMLDialogElement>('.lightbox');
+      const lightboxImage = dialog?.querySelector('img');
+      const caption = dialog?.querySelector('p');
+      document.querySelectorAll<HTMLButtonElement>('[data-gallery-open]').forEach((button) => button.addEventListener('click', () => {
+        const image = button.querySelector('img');
+        if (!dialog || !lightboxImage || !image) return;
+        lightboxImage.src = image.src; lightboxImage.alt = image.alt;
+        if (caption) caption.textContent = button.querySelector('span')?.textContent ?? '';
+        dialog.showModal();
+      }));
+      dialog?.querySelector('.lightbox-close')?.addEventListener('click', () => dialog.close());
+      dialog?.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+
+      const form = document.querySelector<HTMLFormElement>('#enquiry-form');
+      const feedback = form?.querySelector<HTMLElement>('.form-feedback');
+      const dateInput = form?.querySelector<HTMLInputElement>('input[name="date"]');
+      if (dateInput) {
+  const today = new Date();
+  const localDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+  dateInput.min = localDate;
+}
+      form?.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (!form.checkValidity()) { form.reportValidity(); if (feedback) feedback.textContent = form.dataset.required ?? ''; return; }
+        if (feedback) feedback.textContent = form.dataset.success ?? '';
+      });
+      form?.addEventListener('reset', () => { if (feedback) feedback.textContent = ''; });
+    </script>
+  </body>
+</html>

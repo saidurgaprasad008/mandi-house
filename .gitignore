@@ -24,3 +24,12 @@ pnpm-debug.log*
 .idea/
 
 .vscode/
+.env.*
+!.env.example
+playwright-report/
+test-results/
+
+# local backups and private keys
+*.bak
+*.pem
+*.key
